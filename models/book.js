@@ -1,0 +1,30 @@
+const mongoose=require('mongoose');
+const bookSchema=new mongoose.Schema({
+    name:{
+        type:String,
+        required:true,
+        min:3
+    },
+    author:{
+        type:String,
+        required:true
+    },
+    price:{
+        type:Number,
+        required:true,
+        min:0
+    },
+    category:{
+        type:String,
+        required:true,
+        enum:["Fiction","Non-Fiction","Science","History"]
+    },
+    instock:{
+        type:Boolean,
+        default:true
+    },
+    timestamps:true
+},{
+    timestamps:true
+});
+module.exports=mongoose.model('Book',studentSchema);
